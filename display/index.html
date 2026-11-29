@@ -29,7 +29,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 .waves.b{bottom:0;transform:rotate(180deg);-webkit-mask-image:linear-gradient(to left,#000 40%,transparent);mask-image:linear-gradient(to left,#000 40%,transparent)}
 
 /* ===== idle wall ===== */
-#wall{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*7.5) calc(var(--u)*5) calc(var(--u)*7);transition:opacity .8s,filter .8s}
+#wall{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*7.5) calc(var(--u)*5) calc(var(--u)*7);transition:opacity 2s ease,filter 2s ease}
 body.spot #wall{opacity:0;filter:blur(6px)}
 .top{display:flex;align-items:center;gap:calc(var(--u)*3);width:100%;justify-content:space-between}
 .logos{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
@@ -65,9 +65,9 @@ body.spot #wall{opacity:0;filter:blur(6px)}
 .foot{font-size:calc(var(--u)*.95);letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
 
 /* ===== spotlight ===== */
-#spot{position:fixed;inset:0;z-index:30;display:grid;place-items:start center;grid-template-rows:minmax(0,1fr);padding:calc(var(--u)*7.5) calc(var(--u)*4) calc(var(--u)*7.5);text-align:center;pointer-events:none;opacity:0;transition:opacity .7s}
+#spot{position:fixed;inset:0;z-index:30;display:grid;place-items:start center;grid-template-rows:minmax(0,1fr);padding:calc(var(--u)*7.5) calc(var(--u)*4) calc(var(--u)*7.5);text-align:center;pointer-events:none;opacity:0;transition:opacity 2s ease}
 body.spot #spot{opacity:1}
-#spot .inner{transform-origin:50% 0;transform:scale(calc(var(--fit,1)*.92));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#spot .inner{transform-origin:50% 0;transform:scale(calc(var(--fit,1)*.96));transition:transform 2.4s cubic-bezier(.25,.8,.25,1)}
 body.spot #spot .inner{transform:scale(var(--fit,1))}
 .eyebrow{font-size:calc(var(--u)*1.5);letter-spacing:.55em;text-transform:uppercase;color:var(--gold2);font-weight:600}
 .medal{position:relative;width:calc(var(--u)*17);height:calc(var(--u)*17);margin:calc(var(--u)*3) auto calc(var(--u)*2.6)}
@@ -87,7 +87,7 @@ body.spot .medal .ring{animation:pulse 2.6s ease-out infinite}
 .sDiv:before,.sDiv:after{content:"";width:calc(var(--u)*10);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .sDiv:after{transform:scaleX(-1)}
 #sName{font:800 calc(var(--u)*6.6) Cinzel,serif;line-height:1.05;max-width:90vw;margin:0 auto;text-shadow:0 0 calc(var(--u)*4) rgba(214,177,106,.25)}
-body.spot #sName{animation:nameIn 1s cubic-bezier(.2,.8,.2,1) both}
+body.spot #sName{animation:nameIn 2.4s cubic-bezier(.25,.8,.25,1) .5s both}
 @keyframes nameIn{from{opacity:0;letter-spacing:.2em;filter:blur(6px)}}
 #sRole{display:inline-block;margin-top:calc(var(--u)*1.4);padding:calc(var(--u)*.7) calc(var(--u)*2.4);border:1px solid var(--line);border-radius:999px;
   font-size:calc(var(--u)*1.5);letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);background:rgba(214,177,106,.08)}
@@ -147,7 +147,7 @@ body.cursor #ctl{opacity:1}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SPOT_MS = 12000;          // how long a welcome stays on screen
+const SPOT_MS = 20000;          // how long a welcome stays on screen
 const POLL_MS = 2000;
 const initials = n => {
   const w = n.split(/\s+/).filter(x => /^[A-Za-zÀ-ÿ]/.test(x) && !/\./.test(x));
