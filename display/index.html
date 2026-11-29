@@ -50,12 +50,13 @@ body.spot #wall{opacity:0;filter:blur(6px)}
 #grid{flex:1;min-height:0;overflow:hidden;width:100%;display:flex;flex-wrap:wrap;align-content:center;align-items:stretch;justify-content:center;gap:calc(var(--u)*1.2*var(--k,1)) calc(var(--u)*1.2*var(--k,1));--cw:calc(var(--u)*17*var(--k,1));--cf:calc(var(--u)*1.5*var(--k,1))}
 #grid.dense{--cw:calc(var(--u)*13.6*var(--k,1));--cf:calc(var(--u)*1.2*var(--k,1))}
 #grid.xdense{--cw:calc(var(--u)*11.6*var(--k,1));--cf:calc(var(--u)*1.02*var(--k,1))}
-.g{width:var(--cw);min-height:calc(var(--cf)*4.4);justify-content:center;padding:calc(var(--u)*1) calc(var(--u)*1.2);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);background:linear-gradient(180deg,rgba(19,32,74,.55),rgba(6,7,12,.45));display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5);animation:in .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes in{from{opacity:0;transform:translateY(20px) scale(.9)}}
+.g{width:var(--cw);min-height:calc(var(--cf)*4.4);justify-content:center;padding:calc(var(--u)*1) calc(var(--u)*1.2);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);background:linear-gradient(180deg,rgba(19,32,74,.55),rgba(6,7,12,.45));display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5);animation:float var(--fd,7s) ease-in-out var(--dl,0s) infinite;will-change:transform}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--u)*-.45))}}
+@keyframes appear{from{opacity:0}}
 .g i{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);border-radius:50%;display:grid;place-items:center;font:700 calc(var(--u)*2.4) Cinzel,serif;font-style:normal;color:var(--black);
   background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 0 0 calc(var(--u)*.35) rgba(214,177,106,.15),0 calc(var(--u)*.6) calc(var(--u)*2.4) rgba(214,177,106,.35)}
-.g.new{animation:in .8s cubic-bezier(.2,.8,.2,1) both,glow 2.4s ease-in-out 3}
-@keyframes glow{50%{box-shadow:0 0 0 2px rgba(244,223,174,.6),0 0 calc(var(--u)*3) rgba(244,223,174,.5)}}
+.g.new{animation:appear 1.6s ease both,float var(--fd,7s) ease-in-out var(--dl,0s) infinite,glow 3.2s ease-in-out 2}
+@keyframes glow{50%{box-shadow:0 0 0 1px rgba(244,223,174,.45),0 0 calc(var(--u)*2.2) rgba(244,223,174,.3)}}
 .g b{font:700 var(--cf) Cinzel,serif;text-align:center;line-height:1.25;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .g small{font-size:calc(var(--cf)*.55);color:var(--muted);text-align:center;letter-spacing:.06em;text-transform:uppercase}
 .empty{text-align:center}
@@ -160,15 +161,21 @@ const initials = n => {
 
 let known = null, lastSpotAt = 0, spotTimer = null;
 
+let wallSig = null;
 function renderWall(arrived, total) {
   $("cN").textContent = arrived.length; $("cT").textContent = total;
+  const sig = arrived.map(g => g.name).join("|");
+  if (sig === wallSig) return;            // nothing changed: leave the cards (and their floating) untouched
+  wallSig = sig;
   const prev = known || new Set();
   $("grid").classList.toggle("dense", arrived.length > 10 && arrived.length <= 24);
   $("grid").classList.toggle("xdense", arrived.length > 24);
   if (!arrived.length) {
     $("grid").innerHTML = `<div class="empty"><b class="goldtext">Welcome, Rangers</b><p>The Finish Line Is Just The Beginning</p></div>`;
   } else {
-    $("grid").innerHTML = arrived.map(g => `<div class="g${known && !prev.has(g.name) ? " new" : ""}"><b>${esc(g.name)}</b><small>${esc(g.role)}</small></div>`).join("");
+    const seed = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+    $("grid").innerHTML = arrived.map(g => { const h = seed(g.name);
+      return `<div class="g${known && !prev.has(g.name) ? " new" : ""}" style="--fd:${(6 + (h % 40) / 10).toFixed(1)}s;--dl:-${((h >> 6) % 70 / 10).toFixed(1)}s"><b>${esc(g.name)}</b><small>${esc(g.role)}</small></div>`; }).join("");
   }
   known = new Set(arrived.map(g => g.name));
   fitGrid();
