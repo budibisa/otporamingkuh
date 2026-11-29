@@ -28,10 +28,21 @@ const GUESTS = [
   ["Akhmad Syaifuddin", "Ranger Strength Training"],
 ];
 
+// OTP participants (graduates) — shown on /display and /kehadiran, not part of the RSVP list.
+const PESERTA = [
+  "Ilham Saputra", "Agung Santoso", "Ramadhan Agung Haryawan", "Dwiky Bayu Septiawan",
+  "Feli Meilina Wibowo", "Husna Arif Wardaty", "Budi Santosa", "Putu Ayu Sintha Pradnya Sari",
+  "Fera Ayu Krisnawati", "Mo'amer Kohsad", "Kurnia Setyawan", "Catharina Dwi Susilowati",
+  "Oryska Hetriana Dikentyas", "Nathaysia Iziyuli Ardiana", "Maulina Indah Sari", "Sisca Hapsari Susanti",
+  "Rindu Alam Rinjani", "Febriana Dwi Hartanti", "Winarni", "Cahya Wulandari",
+  "Galih Nur Purwaningtias", "Aqida Shohiha",
+].map(n => [n, "Peserta OTP"]);
+const ALL = GUESTS.concat(PESERTA);
+
 const KEY = "otp-ora-mingkuh-2026:display";
 const CUR = "__current";
 const norm = s => String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
-const byName = new Map(GUESTS.map(([n, r]) => [norm(n), { name: n, role: r }]));
+const byName = new Map(ALL.map(([n, r]) => [norm(n), { name: n, role: r }]));
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -57,7 +68,7 @@ async function state() {
     if (g) arrived.push({ name: g.name, role: g.role, at: v.at || 0 });
   }
   arrived.sort((a, b) => a.at - b.at);
-  return { ok: true, current, arrived, total: GUESTS.length };
+  return { ok: true, current, arrived, total: ALL.length, participants: PESERTA.map(([name, role]) => ({ name, role })) };
 }
 
 module.exports = async (req, res) => {
@@ -74,6 +85,13 @@ module.exports = async (req, res) => {
       const action = body && body.action;
       if (action === "clear") {
         await redis(["HDEL", KEY, CUR]);
+      } else if (action === "arrive") {
+        // mark several people as arrived at once, without a spotlight on the screen
+        const list = Array.isArray(body.names) ? body.names : [];
+        const gs = list.map(n => byName.get(norm(n)));
+        if (!gs.length || gs.some(g => !g)) return res.status(400).json({ ok: false, error: "unknown_guest" });
+        const now = Date.now();
+        for (const g of gs) await redis(["HSETNX", KEY, g.name, JSON.stringify({ at: now })]);
       } else if (action === "show" || action === "uncheck") {
         const g = byName.get(norm(body.name));
         if (!g) return res.status(400).json({ ok: false, error: "unknown_guest" });

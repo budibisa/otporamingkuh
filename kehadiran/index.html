@@ -132,6 +132,11 @@ h2{font:700 18px Cinzel,serif;margin:26px 0 12px}
       <div class="grp" style="margin-bottom:0"><div class="gh"><span class="dot pending"></span>Belum konfirmasi <b id="n-pending">0</b></div><div class="bubbles" id="g-pending"></div></div>
     </div>
 
+    <h2 class="goldtext">Peserta OTP</h2>
+    <div class="card">
+      <div class="grp" style="margin-bottom:0"><div class="gh"><span class="dot yes"></span>Sudah tiba <b id="n-peserta">0</b></div><div class="bubbles" id="g-peserta"></div></div>
+    </div>
+
     <h2 class="goldtext">Detail</h2>
     <div class="tabs" id="tabs">
       <button class="tab on" data-f="all">Semua</button><button class="tab" data-f="yes">Hadir</button><button class="tab" data-f="no">Berhalangan</button><button class="tab" data-f="pending">Belum</button>
@@ -200,7 +205,7 @@ async function displayAction(body) {
 }
 let tt; function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 function openSheet(name) {
-  const g = data.find(x => x.name === name); if (!g) return;
+  const g = data.find(x => x.name === name) || (disp.participants || []).find(x => x.name === name); if (!g) return;
   pick = g;
   const arrived = disp.arrived.some(a => a.name === name);
   const live = disp.current && disp.current.name === name;
@@ -225,7 +230,11 @@ function render() {
   const groups = {yes: [], no: [], pending: []};
   data.forEach(g => groups[st(g)].push(g));
   const arrivedSet = new Set(disp.arrived.map(a => a.name));
-  $("sbArr").textContent = disp.arrived.length + " / " + data.length;
+  $("sbArr").textContent = disp.arrived.length + " / " + (disp.total || data.length);
+  const pes = disp.participants || [];
+  $("n-peserta").textContent = pes.filter(g => arrivedSet.has(g.name)).length + " / " + pes.length;
+  $("g-peserta").innerHTML = pes.length ? pes.map(g => { const arr = arrivedSet.has(g.name), live = disp.current && disp.current.name === g.name;
+    return `<button type="button" class="bub ${arr ? "yes" : "pending"}${arr ? " arr" : ""}${live ? " live" : ""}" data-name="${esc(g.name)}" title="${esc(g.name)} · ${esc(g.role)}"><i>${esc(initials(g.name))}</i><small>${esc(g.name)}</small></button>`; }).join("") : `<div class="empty">Belum ada</div>`;
   $("sbNow").innerHTML = disp.current ? `<b>${esc(disp.current.name)}</b><span class="live-tag">LIVE</span>` : "menampilkan daftar tamu";
   for (const k in groups) {
     $("n-" + k).textContent = $("s-" + k).textContent = groups[k].length;

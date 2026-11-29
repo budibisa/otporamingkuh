@@ -49,6 +49,7 @@ body.spot #wall{opacity:0;filter:blur(6px)}
 .label:after{transform:scaleX(-1)}
 #grid{flex:1;min-height:0;overflow:hidden;width:100%;display:flex;flex-wrap:wrap;align-content:center;align-items:stretch;justify-content:center;gap:calc(var(--u)*1.2*var(--k,1)) calc(var(--u)*1.2*var(--k,1));--cw:calc(var(--u)*17*var(--k,1));--cf:calc(var(--u)*1.5*var(--k,1))}
 #grid.dense{--cw:calc(var(--u)*13.6*var(--k,1));--cf:calc(var(--u)*1.2*var(--k,1))}
+#grid.xdense{--cw:calc(var(--u)*11.6*var(--k,1));--cf:calc(var(--u)*1.02*var(--k,1))}
 .g{width:var(--cw);min-height:calc(var(--cf)*4.4);justify-content:center;padding:calc(var(--u)*1) calc(var(--u)*1.2);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);background:linear-gradient(180deg,rgba(19,32,74,.55),rgba(6,7,12,.45));display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5);animation:in .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes in{from{opacity:0;transform:translateY(20px) scale(.9)}}
 .g i{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);border-radius:50%;display:grid;place-items:center;font:700 calc(var(--u)*2.4) Cinzel,serif;font-style:normal;color:var(--black);
@@ -162,7 +163,8 @@ let known = null, lastSpotAt = 0, spotTimer = null;
 function renderWall(arrived, total) {
   $("cN").textContent = arrived.length; $("cT").textContent = total;
   const prev = known || new Set();
-  $("grid").classList.toggle("dense", arrived.length > 10);
+  $("grid").classList.toggle("dense", arrived.length > 10 && arrived.length <= 24);
+  $("grid").classList.toggle("xdense", arrived.length > 24);
   if (!arrived.length) {
     $("grid").innerHTML = `<div class="empty"><b class="goldtext">Welcome, Rangers</b><p>The Finish Line Is Just The Beginning</p></div>`;
   } else {
@@ -174,7 +176,7 @@ function renderWall(arrived, total) {
 function fitGrid() {
   const g = $("grid"); let k = 1;
   g.style.setProperty("--k", k);
-  while (k > 0.55 && g.scrollHeight > g.clientHeight + 2) { k -= 0.05; g.style.setProperty("--k", k.toFixed(2)); }
+  while (k > 0.4 && g.scrollHeight > g.clientHeight + 2) { k -= 0.05; g.style.setProperty("--k", k.toFixed(2)); }
 }
 function fitSpot() {
   const sp = $("spot"), inner = sp.querySelector(".inner");
