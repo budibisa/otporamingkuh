@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Display · OTP Ora Mingkuh 2026</title>
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="/assets/logo-otp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#05060b;--navy:#0b1430;--gold:#d6b16a;--gold2:#f4dfae;--gold3:#9c7a3c;--ink:#f3ecdd;--muted:#a7adc0;--line:rgba(214,177,106,.32);
+  --u:min(1vw,1.78vh)} /* 1 design unit scales with the screen, 16:9 friendly */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--black)}
+body{color:var(--ink);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;cursor:none;
+  background:radial-gradient(ellipse 110% 90% at 50% 35%,#16275a 0%,#0a1128 50%,var(--black) 100%)}
+body.cursor{cursor:default}
+.goldtext{background:linear-gradient(180deg,var(--gold2) 0%,var(--gold) 50%,var(--gold3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cinzel{font-family:Cinzel,Georgia,serif}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+
+/* gold line bands */
+.waves{position:fixed;left:0;width:100%;height:calc(var(--u)*9);color:var(--gold);opacity:.7;pointer-events:none}
+.waves path{fill:none;stroke:currentColor;stroke-width:1}
+.waves.t{top:0;-webkit-mask-image:linear-gradient(to left,#000 40%,transparent);mask-image:linear-gradient(to left,#000 40%,transparent)}
+.waves.b{bottom:0;transform:rotate(180deg);-webkit-mask-image:linear-gradient(to left,#000 40%,transparent);mask-image:linear-gradient(to left,#000 40%,transparent)}
+
+/* ===== idle wall ===== */
+#wall{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*9) calc(var(--u)*5) calc(var(--u)*8);transition:opacity .8s,filter .8s}
+body.spot #wall{opacity:.12;filter:blur(6px)}
+.top{display:flex;align-items:center;gap:calc(var(--u)*3);width:100%;justify-content:space-between}
+.logos{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
+.logos img{height:calc(var(--u)*5.6);width:auto}
+.logos img.l2{height:calc(var(--u)*6.6)}
+.ttl{text-align:center;flex:1}
+.ttl small{display:block;font:700 calc(var(--u)*1.25) Cinzel,serif;letter-spacing:.35em;color:var(--gold2)}
+.ttl b{display:block;font:800 calc(var(--u)*2.25) Cinzel,serif;white-space:nowrap;line-height:1.1;margin-top:calc(var(--u)*.4)}
+.ttl i{display:block;font:400 calc(var(--u)*2.3) "Great Vibes",cursive;color:var(--gold);font-style:normal;margin-top:calc(var(--u)*.2)}
+.count{text-align:right;min-width:calc(var(--u)*18)}
+.count b{display:block;font:800 calc(var(--u)*5.2) Cinzel,serif;line-height:1}
+.count b span{font-size:.5em;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.count small{font-size:calc(var(--u)*.95);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+.label{margin:calc(var(--u)*2.6) 0 calc(var(--u)*1.8);display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*1.05);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.label:before,.label:after{content:"";width:calc(var(--u)*8);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.label:after{transform:scaleX(-1)}
+#grid{flex:1;width:100%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:calc(var(--u)*2.2) calc(var(--u)*1.6)}
+.g{width:calc(var(--u)*11.5);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8);animation:in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(20px) scale(.9)}}
+.g i{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);border-radius:50%;display:grid;place-items:center;font:700 calc(var(--u)*2.4) Cinzel,serif;font-style:normal;color:var(--black);
+  background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 0 0 calc(var(--u)*.35) rgba(214,177,106,.15),0 calc(var(--u)*.6) calc(var(--u)*2.4) rgba(214,177,106,.35)}
+.g.new i{animation:glow 2.4s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 0 calc(var(--u)*.8) rgba(244,223,174,.35),0 0 calc(var(--u)*4) rgba(244,223,174,.7)}}
+.g b{font-size:calc(var(--u)*1.15);font-weight:600;text-align:center;line-height:1.25}
+.g small{font-size:calc(var(--u)*.8);color:var(--muted);text-align:center;letter-spacing:.06em;text-transform:uppercase}
+.empty{text-align:center}
+.empty b{display:block;font:800 calc(var(--u)*6) Cinzel,serif}
+.empty p{margin-top:calc(var(--u)*1.4);font:600 calc(var(--u)*1.6) Cinzel,serif;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+.foot{font-size:calc(var(--u)*.95);letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+
+/* ===== spotlight ===== */
+#spot{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .7s}
+body.spot #spot{opacity:1}
+#spot .inner{transform:scale(.92);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+body.spot #spot .inner{transform:none}
+.eyebrow{font-size:calc(var(--u)*1.5);letter-spacing:.55em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.medal{position:relative;width:calc(var(--u)*17);height:calc(var(--u)*17);margin:calc(var(--u)*3) auto calc(var(--u)*2.6)}
+.medal .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0}
+body.spot .medal .ring{animation:pulse 2.6s ease-out infinite}
+.medal .ring:nth-child(2){animation-delay:1.3s!important}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.medal .disc{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(from 210deg,#f6e2b0,#b8904a,#f9eac3,#8f6d31,#f6e2b0);box-shadow:0 0 calc(var(--u)*6) rgba(214,177,106,.55),inset 0 0 0 calc(var(--u)*.7) rgba(0,0,0,.18)}
+.medal .disc span{width:76%;height:76%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#17295c,#0a1128);
+  box-shadow:inset 0 0 0 2px var(--gold);font:800 calc(var(--u)*5.4) Cinzel,serif;color:var(--gold2)}
+#sName{font:800 calc(var(--u)*7.2) Cinzel,serif;line-height:1.05;max-width:90vw;margin:0 auto}
+#sRole{display:inline-block;margin-top:calc(var(--u)*1.8);padding:calc(var(--u)*.7) calc(var(--u)*2.4);border:1px solid var(--line);border-radius:999px;
+  font-size:calc(var(--u)*1.5);letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);background:rgba(214,177,106,.08)}
+#sRole:empty{display:none}
+.tag{margin-top:calc(var(--u)*2.4);font:400 calc(var(--u)*3.4) "Great Vibes",cursive;color:var(--gold)}
+
+/* controls (only with mouse movement) */
+#ctl{position:fixed;right:calc(var(--u)*2);bottom:calc(var(--u)*2);z-index:50;display:flex;gap:10px;opacity:0;transition:opacity .3s}
+body.cursor #ctl{opacity:1}
+#ctl button{padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:rgba(5,6,11,.8);color:var(--gold2);font:600 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+#status{position:fixed;left:calc(var(--u)*2);bottom:calc(var(--u)*2);z-index:50;font-size:12px;color:#ff9b9b}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<svg class="waves t" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><g id="wv"></g></svg>
+<svg class="waves b" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<section id="wall">
+  <div class="top">
+    <div class="logos">
+      <img src="/assets/logo-runiversity.png" alt="">
+      <img class="l2" src="/assets/logo-otp.png" alt="">
+      <img src="/assets/logo-playon-jogja.png" alt="">
+    </div>
+    <div class="ttl">
+      <small>Graduation Ceremony</small>
+      <b class="goldtext">OTP “Ora Mingkuh” 2026</b>
+      <i>The Hearts Behind Every Journey</i>
+    </div>
+    <div class="count"><b class="goldtext"><span id="cN">0</span><span> / <em id="cT" style="font-style:normal">21</em></span></b><small>Rangers Arrived</small></div>
+  </div>
+  <div class="label">Welcome to the Finish Line</div>
+  <div id="grid"></div>
+  <div class="foot">OTP Ora Mingkuh, Ora Ngeluh, Mesti Pengkuh</div>
+</section>
+
+<section id="spot" aria-live="polite">
+  <div class="inner">
+    <div class="eyebrow">Welcome to the Finish Line</div>
+    <div class="medal"><i class="ring"></i><i class="ring"></i><div class="disc"><span id="sIni"></span></div></div>
+    <div id="sName" class="goldtext"></div>
+    <div id="sRole"></div>
+    <div class="tag">The Finish Line Is Just The Beginning</div>
+  </div>
+</section>
+
+<div id="ctl"><button id="fs">Layar penuh</button><button id="hide">Tutup sambutan</button></div>
+<div id="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SPOT_MS = 12000;          // how long a welcome stays on screen
+const POLL_MS = 2000;
+const initials = n => {
+  const w = n.split(/\s+/).filter(x => /^[A-Za-zÀ-ÿ]/.test(x) && !/\./.test(x));
+  return ((w[0] || "")[0] + (w.length > 1 ? w[1][0] : (w[0] || "")[1] || "")).toUpperCase();
+};
+
+// gold line bands
+(() => { let d = ""; for (let i = 0; i < 14; i++) { const y = 6 + i * 5.2;
+  d += `<path vector-effect="non-scaling-stroke" d="M402 ${y} C 330 ${y + 22}, 260 ${y - 14}, 190 ${y * 0.6 + 6} S 70 ${2 + i * 1.2}, -2 ${1 + i * 0.6}"/>`; }
+  $("wv").innerHTML = d; })();
+
+let known = null, lastSpotAt = 0, spotTimer = null;
+
+function renderWall(arrived, total) {
+  $("cN").textContent = arrived.length; $("cT").textContent = total;
+  const prev = known || new Set();
+  if (!arrived.length) {
+    $("grid").innerHTML = `<div class="empty"><b class="goldtext">Welcome, Rangers</b><p>The Finish Line Is Just The Beginning</p></div>`;
+  } else {
+    $("grid").innerHTML = arrived.map(g => `<div class="g${known && !prev.has(g.name) ? " new" : ""}"><i>${esc(initials(g.name))}</i><b>${esc(g.name)}</b><small>${esc(g.role)}</small></div>`).join("");
+  }
+  known = new Set(arrived.map(g => g.name));
+}
+function showSpot(cur) {
+  $("sIni").textContent = initials(cur.name);
+  $("sName").textContent = cur.name;
+  $("sRole").textContent = cur.role || "";
+  document.body.classList.add("spot");
+  burst();
+  clearTimeout(spotTimer);
+  spotTimer = setTimeout(() => document.body.classList.remove("spot"), SPOT_MS);
+}
+async function poll() {
+  try {
+    const r = await fetch("/api/display", {cache: "no-store"});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    $("status").textContent = "";
+    renderWall(j.arrived, j.total);
+    const cur = j.current;
+    if (cur && cur.at !== lastSpotAt) {
+      const fresh = Date.now() - cur.at < 60000 || lastSpotAt !== 0;   // don't replay old spotlight after a reload
+      if (lastSpotAt !== 0 || fresh) showSpot(cur);
+      lastSpotAt = cur.at;
+    } else if (!cur && lastSpotAt) {
+      lastSpotAt = -1; document.body.classList.remove("spot");
+    }
+    if (!cur && lastSpotAt === 0) lastSpotAt = -1;
+  } catch (e) {
+    $("status").textContent = "Koneksi terputus, mencoba lagi…";
+  }
+}
+poll(); setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);
+
+// controls: show cursor + buttons when the mouse moves
+let ct; addEventListener("mousemove", () => { document.body.classList.add("cursor"); clearTimeout(ct); ct = setTimeout(() => document.body.classList.remove("cursor"), 2500); });
+$("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+$("hide").onclick = () => { clearTimeout(spotTimer); document.body.classList.remove("spot"); };
+addEventListener("keydown", e => { if (e.key === "f") $("fs").click(); if (e.key === "Escape") $("hide").click(); });
+const wake = () => { try { navigator.wakeLock?.request("screen").catch(() => {}); } catch (e) {} };
+wake(); document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+
+// confetti
+const cv = $("fx"), cx = cv.getContext("2d"); let P = [];
+const rs = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }; rs(); addEventListener("resize", rs);
+function burst() { for (let i = 0; i < 220; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.6, s = Math.random() * .016 + .006;
+  P.push({x: .5, y: .62, w: Math.random() * 8 + 4, h: Math.random() * 4 + 2, vx: Math.cos(a) * s * .8, vy: Math.sin(a) * s, r: Math.random() * 6, l: 1}); } }
+(function loop() { cx.clearRect(0, 0, cv.width, cv.height); P = P.filter(p => p.l > 0); const d = devicePixelRatio;
+  for (const p of P) { p.x += p.vx; p.y += p.vy; p.vy += .00022; p.r += .15; p.l -= .006;
+    cx.save(); cx.globalAlpha = Math.max(p.l, 0); cx.translate(p.x * cv.width, p.y * cv.height); cx.rotate(p.r);
+    cx.fillStyle = p.w > 8 ? "#f4dfae" : "#d6b16a"; cx.fillRect(-p.w * d / 2, -p.h * d / 2, p.w * d, p.h * d); cx.restore(); }
+  requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

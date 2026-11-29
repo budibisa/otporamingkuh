@@ -61,6 +61,32 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);ba
 .bub.pending i{border:1px dashed var(--line);color:var(--gold);background:rgba(214,177,106,.04)}
 .bub small{font-size:10px;color:var(--muted);line-height:1.3;max-width:70px}
 .empty{color:var(--muted);font-size:12px;font-style:italic}
+.bub{cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0;-webkit-tap-highlight-color:transparent}
+.bub i{position:relative;transition:transform .15s}
+.bub:active i{transform:scale(.92)}
+.bub.arr i:after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  background:#2bb673;color:#fff;font:700 11px Montserrat,sans-serif;box-shadow:0 0 0 2px #0a1128}
+.bub.live i{box-shadow:0 0 0 3px var(--black),0 0 0 5px var(--gold2),0 0 22px rgba(244,223,174,.7)}
+.live-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#c0392b;color:#fff;font-size:9px;letter-spacing:.1em;vertical-align:middle}
+.screenbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(214,177,106,.06);font-size:12.5px;color:var(--muted)}
+.screenbar b{color:var(--gold2)}
+.screenbar a{margin-left:auto;color:var(--gold2);font-weight:600;font-size:12px}
+#sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(3,4,8,.6);backdrop-filter:blur(4px)}
+#sheet.show{display:flex}
+#sheet .box{width:100%;max-width:480px;background:linear-gradient(180deg,#13204a,#070a14);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:20px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sh-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sh-head i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 17px Cinzel,serif;font-style:normal;color:var(--black);
+  background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--gold3));flex:none}
+.sh-head b{display:block;font-size:16px}
+.sh-head small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sh-btns{display:grid;gap:8px}
+.sh-btns [hidden]{display:none!important}
+.sh-btns .btn{width:100%;padding:15px}
+.sh-btns .btn.ghost{border-color:var(--line);color:var(--muted);background:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;padding:12px 18px;border-radius:999px;background:var(--gold);color:var(--black);font-weight:600;font-size:13px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{display:block;animation:up .25s ease}
 
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -98,6 +124,8 @@ h2{font:700 18px Cinzel,serif;margin:26px 0 12px}
       <span class="upd" id="upd"></span>
     </div>
 
+    <div class="screenbar" id="screenbar">📺 Layar: <span id="sbNow">—</span> · Sudah tiba <b id="sbArr">0</b><a href="/display" target="_blank" rel="noopener">Buka /display ↗</a></div>
+    <p class="note" style="font-size:11.5px;color:var(--muted);margin:-6px 0 12px">Ketuk lingkaran nama saat tamu datang untuk menampilkannya di layar.</p>
     <div class="card">
       <div class="grp"><div class="gh"><span class="dot yes"></span>Hadir <b id="n-yes">0</b></div><div class="bubbles" id="g-yes"></div></div>
       <div class="grp"><div class="gh"><span class="dot no"></span>Berhalangan <b id="n-no">0</b></div><div class="bubbles" id="g-no"></div></div>
@@ -114,11 +142,24 @@ h2{font:700 18px Cinzel,serif;margin:26px 0 12px}
   </section>
 </div>
 
+<div id="sheet" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="sh-head"><i id="shIni"></i><div><b id="shName"></b><small id="shRole"></small></div></div>
+    <div class="sh-btns">
+      <button class="btn solid" id="shShow">📺 Tampilkan di layar</button>
+      <button class="btn" id="shClear" hidden>Tutup sambutan di layar</button>
+      <button class="btn ghost" id="shUncheck" hidden>Batalkan check-in</button>
+      <button class="btn ghost" id="shCancel">Batal</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LABEL = {yes: "Hadir", no: "Berhalangan", pending: "Belum"};
-let data = [], filter = "all";
+let data = [], filter = "all", disp = {current: null, arrived: []}, pick = null;
 
 const initials = n => {
   const w = n.split(/\s+/).filter(x => /^[A-Za-zÀ-ÿ]/.test(x) && !/\./.test(x));
@@ -135,10 +176,47 @@ async function load() {
                    storage_error: "Database tidak bisa dihubungi. Coba lagi sebentar."}[j.error] || "Gagal memuat data.";
       logout(msg); return;
     }
-    data = j.guests; render();
+    data = j.guests;
+    await loadDisplay(false);
+    render();
     $("login").hidden = true; $("dash").hidden = false;
   } catch (e) { logout("Tidak bisa terhubung ke server."); }
 }
+async function loadDisplay(rerender = true) {
+  try {
+    const r = await fetch("/api/display", {cache: "no-store"});
+    const j = await r.json();
+    if (j.ok) disp = j;
+  } catch (e) {}
+  if (rerender && data.length) render();
+}
+async function displayAction(body) {
+  try {
+    const r = await fetch("/api/display", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    disp = j; render(); return true;
+  } catch (e) { toast("Gagal mengirim ke layar. Coba lagi."); return false; }
+}
+let tt; function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
+function openSheet(name) {
+  const g = data.find(x => x.name === name); if (!g) return;
+  pick = g;
+  const arrived = disp.arrived.some(a => a.name === name);
+  const live = disp.current && disp.current.name === name;
+  $("shIni").textContent = initials(g.name); $("shName").textContent = g.name;
+  $("shRole").textContent = g.role + (arrived ? " · sudah tiba ✓" : "") ;
+  $("shShow").textContent = live ? "📺 Tampilkan lagi di layar" : "📺 Tampilkan di layar";
+  $("shClear").hidden = !live; $("shUncheck").hidden = !arrived;
+  $("sheet").classList.add("show");
+}
+const closeSheet = () => $("sheet").classList.remove("show");
+$("shCancel").onclick = closeSheet;
+$("sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
+$("shShow").onclick = async () => { const n = pick.name; closeSheet(); if (await displayAction({action: "show", name: n})) toast("Tampil di layar: " + n); };
+$("shClear").onclick = async () => { closeSheet(); if (await displayAction({action: "clear"})) toast("Sambutan di layar ditutup"); };
+$("shUncheck").onclick = async () => { const n = pick.name; closeSheet(); if (await displayAction({action: "uncheck", name: n})) toast("Check-in dibatalkan: " + n); };
+document.addEventListener("click", e => { const b = e.target.closest(".bub"); if (b) openSheet(b.dataset.name); });
 function logout(msg) {
   $("dash").hidden = true; $("login").hidden = false; $("err").textContent = msg || "";
 }
@@ -146,10 +224,14 @@ function render() {
   const st = g => g.status || "pending";
   const groups = {yes: [], no: [], pending: []};
   data.forEach(g => groups[st(g)].push(g));
+  const arrivedSet = new Set(disp.arrived.map(a => a.name));
+  $("sbArr").textContent = disp.arrived.length + " / " + data.length;
+  $("sbNow").innerHTML = disp.current ? `<b>${esc(disp.current.name)}</b><span class="live-tag">LIVE</span>` : "menampilkan daftar tamu";
   for (const k in groups) {
     $("n-" + k).textContent = $("s-" + k).textContent = groups[k].length;
     $("g-" + k).innerHTML = groups[k].length
-      ? groups[k].map(g => `<div class="bub ${k}" title="${esc(g.name)} · ${esc(g.role)}"><i>${esc(initials(g.name))}</i><small>${esc(g.name)}</small></div>`).join("")
+      ? groups[k].map(g => { const arr = arrivedSet.has(g.name), live = disp.current && disp.current.name === g.name;
+          return `<button type="button" class="bub ${k}${arr ? " arr" : ""}${live ? " live" : ""}" data-name="${esc(g.name)}" title="${esc(g.name)} · ${esc(g.role)}"><i>${esc(initials(g.name))}</i><small>${esc(g.name)}</small></button>`; }).join("")
       : `<div class="empty">Belum ada</div>`;
   }
   $("s-all").textContent = data.length;
@@ -170,6 +252,7 @@ $("copy").onclick = () => {
 };
 load();
 setInterval(() => { if (!document.hidden) load(); }, 30000);
+setInterval(() => { if (!document.hidden && data.length) loadDisplay(); }, 8000);
 </script>
 </body>
 </html>
