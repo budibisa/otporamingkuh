@@ -23,14 +23,14 @@ body.cursor{cursor:default}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 
 /* gold line bands */
-.waves{position:fixed;left:0;width:100%;height:calc(var(--u)*9);color:var(--gold);opacity:.7;pointer-events:none}
+.waves{position:fixed;left:0;width:100%;height:calc(var(--u)*7);color:var(--gold);opacity:.7;pointer-events:none}
 .waves path{fill:none;stroke:currentColor;stroke-width:1}
 .waves.t{top:0;-webkit-mask-image:linear-gradient(to left,#000 40%,transparent);mask-image:linear-gradient(to left,#000 40%,transparent)}
 .waves.b{bottom:0;transform:rotate(180deg);-webkit-mask-image:linear-gradient(to left,#000 40%,transparent);mask-image:linear-gradient(to left,#000 40%,transparent)}
 
 /* ===== idle wall ===== */
-#wall{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*9) calc(var(--u)*5) calc(var(--u)*8);transition:opacity .8s,filter .8s}
-body.spot #wall{opacity:.12;filter:blur(6px)}
+#wall{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*7.5) calc(var(--u)*5) calc(var(--u)*7);transition:opacity .8s,filter .8s}
+body.spot #wall{opacity:0;filter:blur(6px)}
 .top{display:flex;align-items:center;gap:calc(var(--u)*3);width:100%;justify-content:space-between}
 .logos{display:flex;align-items:center;gap:calc(var(--u)*2.2)}
 .logos img{height:calc(var(--u)*5.6);width:auto}
@@ -44,28 +44,29 @@ body.spot #wall{opacity:.12;filter:blur(6px)}
 .count b span{font-size:.5em;color:var(--muted);-webkit-text-fill-color:var(--muted)}
 .count small{font-size:calc(var(--u)*.95);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
 
-.label{margin:calc(var(--u)*2.6) 0 calc(var(--u)*1.8);display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*1.05);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.label{margin:calc(var(--u)*2) 0 calc(var(--u)*1.6);display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*1.05);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .label:before,.label:after{content:"";width:calc(var(--u)*8);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .label:after{transform:scaleX(-1)}
-#grid{flex:1;width:100%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:calc(var(--u)*2.2) calc(var(--u)*1.6)}
-.g{width:calc(var(--u)*11.5);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8);animation:in .8s cubic-bezier(.2,.8,.2,1) both}
+#grid{flex:1;min-height:0;overflow:hidden;width:100%;display:flex;flex-wrap:wrap;align-content:center;align-items:stretch;justify-content:center;gap:calc(var(--u)*1.2*var(--k,1)) calc(var(--u)*1.2*var(--k,1));--cw:calc(var(--u)*17*var(--k,1));--cf:calc(var(--u)*1.5*var(--k,1))}
+#grid.dense{--cw:calc(var(--u)*13.6*var(--k,1));--cf:calc(var(--u)*1.2*var(--k,1))}
+.g{width:var(--cw);min-height:calc(var(--cf)*4.4);justify-content:center;padding:calc(var(--u)*1) calc(var(--u)*1.2);border:1px solid var(--line);border-radius:calc(var(--u)*1.2);background:linear-gradient(180deg,rgba(19,32,74,.55),rgba(6,7,12,.45));display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5);animation:in .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes in{from{opacity:0;transform:translateY(20px) scale(.9)}}
 .g i{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);border-radius:50%;display:grid;place-items:center;font:700 calc(var(--u)*2.4) Cinzel,serif;font-style:normal;color:var(--black);
   background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 0 0 calc(var(--u)*.35) rgba(214,177,106,.15),0 calc(var(--u)*.6) calc(var(--u)*2.4) rgba(214,177,106,.35)}
-.g.new i{animation:glow 2.4s ease-in-out 3}
-@keyframes glow{50%{box-shadow:0 0 0 calc(var(--u)*.8) rgba(244,223,174,.35),0 0 calc(var(--u)*4) rgba(244,223,174,.7)}}
-.g b{font-size:calc(var(--u)*1.15);font-weight:600;text-align:center;line-height:1.25}
-.g small{font-size:calc(var(--u)*.8);color:var(--muted);text-align:center;letter-spacing:.06em;text-transform:uppercase}
+.g.new{animation:in .8s cubic-bezier(.2,.8,.2,1) both,glow 2.4s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 0 2px rgba(244,223,174,.6),0 0 calc(var(--u)*3) rgba(244,223,174,.5)}}
+.g b{font:700 var(--cf) Cinzel,serif;text-align:center;line-height:1.25;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.g small{font-size:calc(var(--cf)*.55);color:var(--muted);text-align:center;letter-spacing:.06em;text-transform:uppercase}
 .empty{text-align:center}
 .empty b{display:block;font:800 calc(var(--u)*6) Cinzel,serif}
 .empty p{margin-top:calc(var(--u)*1.4);font:600 calc(var(--u)*1.6) Cinzel,serif;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
 .foot{font-size:calc(var(--u)*.95);letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
 
 /* ===== spotlight ===== */
-#spot{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .7s}
+#spot{position:fixed;inset:0;z-index:30;display:grid;place-items:start center;grid-template-rows:minmax(0,1fr);padding:calc(var(--u)*7.5) calc(var(--u)*4) calc(var(--u)*7.5);text-align:center;pointer-events:none;opacity:0;transition:opacity .7s}
 body.spot #spot{opacity:1}
-#spot .inner{transform:scale(.92);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-body.spot #spot .inner{transform:none}
+#spot .inner{transform-origin:50% 0;transform:scale(calc(var(--fit,1)*.92));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+body.spot #spot .inner{transform:scale(var(--fit,1))}
 .eyebrow{font-size:calc(var(--u)*1.5);letter-spacing:.55em;text-transform:uppercase;color:var(--gold2);font-weight:600}
 .medal{position:relative;width:calc(var(--u)*17);height:calc(var(--u)*17);margin:calc(var(--u)*3) auto calc(var(--u)*2.6)}
 .medal .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0}
@@ -76,11 +77,20 @@ body.spot .medal .ring{animation:pulse 2.6s ease-out infinite}
   background:conic-gradient(from 210deg,#f6e2b0,#b8904a,#f9eac3,#8f6d31,#f6e2b0);box-shadow:0 0 calc(var(--u)*6) rgba(214,177,106,.55),inset 0 0 0 calc(var(--u)*.7) rgba(0,0,0,.18)}
 .medal .disc span{width:76%;height:76%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#17295c,#0a1128);
   box-shadow:inset 0 0 0 2px var(--gold);font:800 calc(var(--u)*5.4) Cinzel,serif;color:var(--gold2)}
-#sName{font:800 calc(var(--u)*7.2) Cinzel,serif;line-height:1.05;max-width:90vw;margin:0 auto}
-#sRole{display:inline-block;margin-top:calc(var(--u)*1.8);padding:calc(var(--u)*.7) calc(var(--u)*2.4);border:1px solid var(--line);border-radius:999px;
+.slogos{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);margin-bottom:calc(var(--u)*2.6)}
+.slogos img{height:calc(var(--u)*6.4);width:auto;filter:drop-shadow(0 4px 20px rgba(214,177,106,.25))}
+.slogos img.l2{height:calc(var(--u)*7.6)}
+.sEvent{font-weight:800;font-size:calc(var(--u)*3);line-height:1.15;margin-top:calc(var(--u)*.9);letter-spacing:.02em}
+.sDiv{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);color:var(--gold);margin:calc(var(--u)*1.6) 0 calc(var(--u)*1.2);font-size:calc(var(--u)*1.3)}
+.sDiv:before,.sDiv:after{content:"";width:calc(var(--u)*10);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sDiv:after{transform:scaleX(-1)}
+#sName{font:800 calc(var(--u)*6.6) Cinzel,serif;line-height:1.05;max-width:90vw;margin:0 auto;text-shadow:0 0 calc(var(--u)*4) rgba(214,177,106,.25)}
+body.spot #sName{animation:nameIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nameIn{from{opacity:0;letter-spacing:.2em;filter:blur(6px)}}
+#sRole{display:inline-block;margin-top:calc(var(--u)*1.4);padding:calc(var(--u)*.7) calc(var(--u)*2.4);border:1px solid var(--line);border-radius:999px;
   font-size:calc(var(--u)*1.5);letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);background:rgba(214,177,106,.08)}
 #sRole:empty{display:none}
-.tag{margin-top:calc(var(--u)*2.4);font:400 calc(var(--u)*3.4) "Great Vibes",cursive;color:var(--gold)}
+.tag{margin-top:calc(var(--u)*1.8);font:400 calc(var(--u)*2.8) "Great Vibes",cursive;color:var(--gold)}
 
 /* controls (only with mouse movement) */
 #ctl{position:fixed;right:calc(var(--u)*2);bottom:calc(var(--u)*2);z-index:50;display:flex;gap:10px;opacity:0;transition:opacity .3s}
@@ -115,8 +125,14 @@ body.cursor #ctl{opacity:1}
 
 <section id="spot" aria-live="polite">
   <div class="inner">
-    <div class="eyebrow">Welcome to the Finish Line</div>
-    <div class="medal"><i class="ring"></i><i class="ring"></i><div class="disc"><span id="sIni"></span></div></div>
+    <div class="slogos">
+      <img src="/assets/logo-runiversity.png" alt="">
+      <img class="l2" src="/assets/logo-otp.png" alt="">
+      <img src="/assets/logo-playon-jogja.png" alt="">
+    </div>
+    <div class="eyebrow">Welcome to</div>
+    <div class="sEvent cinzel goldtext">OTP “Ora Mingkuh” Graduation</div>
+    <div class="sDiv">✦</div>
     <div id="sName" class="goldtext"></div>
     <div id="sRole"></div>
     <div class="tag">The Finish Line Is Just The Beginning</div>
@@ -146,17 +162,34 @@ let known = null, lastSpotAt = 0, spotTimer = null;
 function renderWall(arrived, total) {
   $("cN").textContent = arrived.length; $("cT").textContent = total;
   const prev = known || new Set();
+  $("grid").classList.toggle("dense", arrived.length > 10);
   if (!arrived.length) {
     $("grid").innerHTML = `<div class="empty"><b class="goldtext">Welcome, Rangers</b><p>The Finish Line Is Just The Beginning</p></div>`;
   } else {
-    $("grid").innerHTML = arrived.map(g => `<div class="g${known && !prev.has(g.name) ? " new" : ""}"><i>${esc(initials(g.name))}</i><b>${esc(g.name)}</b><small>${esc(g.role)}</small></div>`).join("");
+    $("grid").innerHTML = arrived.map(g => `<div class="g${known && !prev.has(g.name) ? " new" : ""}"><b>${esc(g.name)}</b><small>${esc(g.role)}</small></div>`).join("");
   }
   known = new Set(arrived.map(g => g.name));
+  fitGrid();
 }
+function fitGrid() {
+  const g = $("grid"); let k = 1;
+  g.style.setProperty("--k", k);
+  while (k > 0.55 && g.scrollHeight > g.clientHeight + 2) { k -= 0.05; g.style.setProperty("--k", k.toFixed(2)); }
+}
+function fitSpot() {
+  const sp = $("spot"), inner = sp.querySelector(".inner");
+  const cs = getComputedStyle(sp);
+  const avail = sp.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const availW = sp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const fit = Math.min(1, avail / inner.offsetHeight, availW / inner.offsetWidth);
+  sp.style.setProperty("--fit", fit.toFixed(3));
+  inner.style.marginTop = Math.max(0, (avail - inner.offsetHeight * fit) / 2) + "px";
+}
+addEventListener("resize", () => { fitGrid(); fitSpot(); });
 function showSpot(cur) {
-  $("sIni").textContent = initials(cur.name);
   $("sName").textContent = cur.name;
   $("sRole").textContent = cur.role || "";
+  fitSpot();
   document.body.classList.add("spot");
   burst();
   clearTimeout(spotTimer);
